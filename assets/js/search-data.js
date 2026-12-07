@@ -37,7 +37,29 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/blog/";
               },
-            },{id: "post-from-dense-monoliths-to-modular-minds-the-rise-of-symbolic-routing-in-llms",
+            },{id: "post-the-experiment-loop-behind-autoresearch-and-rsi",
+        
+          title: "The Experiment Loop Behind Autoresearch and RSI",
+        
+        description: "Autoresearch and recursive self-improvement share an architecture for proposing, running, and verifying experiments. The difference is what gets updated, and who runs the next round.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/autoresearch-rsi/";
+          
+        },
+      },{id: "post-how-can-an-agent-finish-a-project-you-can-still-take-over",
+        
+          title: "How Can an Agent Finish a Project You Can Still Take Over?",
+        
+        description: "Project-level autoresearch needs a way to define requirements, verify results independently, learn from each run, and hand the evidence back to a person. When are Codex or Claude Code enough, and when does a project need orchestration?",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/agent-project-workflows/";
+          
+        },
+      },{id: "post-from-dense-monoliths-to-modular-minds-the-rise-of-symbolic-routing-in-llms",
         
           title: "From Dense Monoliths to Modular Minds: The Rise of Symbolic Routing in LLMs...",
         
