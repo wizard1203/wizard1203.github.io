@@ -37,7 +37,18 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/blog/";
               },
-            },{id: "post-the-experiment-loop-behind-autoresearch-and-rsi",
+            },{id: "post-how-agent-teams-work-delegation-communication-and-accountability",
+        
+          title: "How Agent Teams Work: Delegation, Communication, and Accountability",
+        
+        description: "A React dashboard migration from Webpack to Vite shows how an agent team investigates a problem, sets a goal, tests its approach, and revises its work. Engineering reports from Anthropic and OpenAI show how research tasks fit inside a larger project and how their findings change what happens next.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/agent-project-coordination/";
+          
+        },
+      },{id: "post-the-experiment-loop-behind-autoresearch-and-rsi",
         
           title: "The Experiment Loop Behind Autoresearch and RSI",
         
