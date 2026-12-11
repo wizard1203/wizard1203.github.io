@@ -3,6 +3,7 @@ layout: distill
 title: "How Agent Teams Work: Delegation, Communication, and Accountability"
 description: "A React dashboard migration from Webpack to Vite shows how an agent team investigates a problem, sets a goal, tests its approach, and revises its work. Engineering reports from Anthropic and OpenAI show how research tasks fit inside a larger project and how their findings change what happens next."
 date: 2026-12-09
+translation_url: /blog/2026/agent-project-coordination/zh/
 published: true
 mermaid:
   enabled: true

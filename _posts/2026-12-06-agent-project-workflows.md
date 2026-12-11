@@ -3,6 +3,7 @@ layout: distill
 title: "How Can an Agent Finish a Project You Can Still Take Over?"
 description: "Project-level autoresearch needs a way to define requirements, verify results independently, learn from each run, and hand the evidence back to a person. When are Codex or Claude Code enough, and when does a project need orchestration?"
 date: 2026-12-06
+translation_url: /blog/2026/agent-project-workflows/zh/
 future: true
 htmlwidgets: true
 hidden: false

@@ -2,6 +2,42 @@
  * Style overrides for distill blog posts.
  ******************************************************************************/
 
+.article-language-switch {
+  display: flex;
+  grid-column: text;
+  justify-self: start;
+  align-self: start;
+  width: fit-content;
+  margin-bottom: 1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.4rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  white-space: nowrap;
+
+  a,
+  span {
+    padding: 0.45rem 0.75rem;
+  }
+
+  [aria-current="page"] {
+    background-color: var(--global-code-bg-color);
+    border-radius: 0.35rem;
+    color: var(--global-text-color);
+    font-weight: 600;
+  }
+
+  a {
+    border: 0;
+    color: var(--global-theme-color);
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
 d-byline {
   border-top-color: var(--global-divider-color) !important;
 }

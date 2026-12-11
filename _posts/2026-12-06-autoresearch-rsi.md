@@ -3,6 +3,7 @@ layout: distill
 title: "The Experiment Loop Behind Autoresearch and RSI"
 description: "Autoresearch and recursive self-improvement share an architecture for proposing, running, and verifying experiments. The difference is what gets updated, and who runs the next round."
 date: 2026-12-06
+translation_url: /blog/2026/autoresearch-rsi/zh/
 future: true
 htmlwidgets: true
 hidden: false
