@@ -1,7 +1,7 @@
 ---
 layout: distill
-title: "How Can an Agent Finish a Project You Can Still Take Over?"
-description: "Project-level autoresearch needs a way to define requirements, verify results independently, learn from each run, and hand the evidence back to a person. When are Codex or Claude Code enough, and when does a project need orchestration?"
+title: "Taking Over a Project from a Coding Agent"
+description: "An agent reports a speedup. Could the next engineer tell whether the code got faster or the server was simply less busy that afternoon?"
 date: 2026-12-06
 translation_url: /blog/2026/agent-project-workflows/zh/
 future: true
@@ -14,59 +14,98 @@ authors:
       name: The Hong Kong University of Science and Technology
 
 bibliography: 2026-12-06-agent-project-workflows.bib
-toc: true
+toc:
+  - name: "Could you reproduce the speedup?"
+    id: the-project
+  - name: "What did we agree to measure?"
+    id: project-state
+  - name: "When does a project need a controller?"
+    id: implementation
+  - name: "A better experiment for the next run"
+    id: experience
+  - name: "A handoff you can test in 15 minutes"
+    id: handoff
+  - name: "Would the extra work pay off?"
+    id: evaluation
 ---
 
-## Start with a project you can run {#the-project}
+## Could you reproduce the speedup? {#the-project}
 
-Suppose you ask an agent to cut P95 latency in a multi-step MCP tool chain while preserving the task success rate. A few hours later, it hands you code, tests, and a report. You pass the project to another engineer. Can they tell whether parallel execution actually helped? Can they predict where the bottleneck will move if one server slows down, then rerun the experiment to check?
+Suppose you ask a coding agent to speed up a sequence of tool calls. The agent finds two calls it can run in parallel, changes the code, and hands you a patch, passing tests, and a report. According to the report, even the slow requests finished sooner.
 
-**An agent should deliver a result that meets the acceptance criteria and leave enough evidence for someone to understand, reproduce, and extend it.** This is where autoresearch applies. Turn requirements, designs, and implementations into testable hypotheses, then revise the project as evidence comes in. The model and the agent runtime can stay fixed. The tools, tests, project rules, and lessons from each run can improve.
+Then a colleague asks, “When did it run the old version?”
 
-## Keep project state outside the chat {#project-state}
+If the agent ran the old code in the morning and the new code in the afternoon, a change in server load could explain the difference. You could read every line of the patch and still have to run the experiment again.
 
-**Start with requirements.** Have the agent turn the request into a goal, constraints, acceptance criteria, and open questions. For “make it faster,” specify P95 or mean latency, concurrency, the tool chains to measure, and how much the success rate may vary. Record cheap, reversible assumptions and test them early. Ask a focused question when the answer can change the goal or save substantial rework. Spec Kit makes specifications, clarifications, plans, tasks, and implementation durable project artifacts. SWE-INTERACT and _Don't Guess, Just Ask_ evaluate multi-turn collaboration and requirement clarification, respectively <d-cite key="github2026speckit,raghavendra2026sweinteract,chen2026clarification"></d-cite>.
+This is the first thing I want to know at handoff. Can the next engineer find the comparison behind a claim, spot a weakness in it, and run a better one? That question shapes what I ask the agent to leave behind, all the way back to the original request.
 
-**Put the orchestrator in charge of state.** For each task, record the requirement ID, dependencies, current version, run results, and acceptance evidence. The agent can research alternatives, propose a candidate, and implement and test it in an isolated working copy. A fresh session can resume from a checkpoint. The orchestrator handles scheduling, timeouts, retries, and budgets. Independent tasks can run in parallel, while shared prerequisites and files constrain the order. Anthropic's long-running agent example uses a feature list, a progress file, and Git to bridge sessions. OpenAI's Symphony turns issues into isolated agent runs and handles scheduling and retries <d-cite key="young2025longrun,openai2026symphony"></d-cite>.
+## What did we agree to measure? {#project-state}
 
-**Keep acceptance checks independent of the implementation.** Evaluate a candidate with deterministic tests, data checks, or a reproducible replay. For a user interface, turn the most important user actions into end-to-end scenarios. Model-based review can surface problems in open-ended work. Tie consequential findings to evidence someone can check. StrongDM's public example keeps some user scenarios outside the implementation repository. Anthropic's long-running app experiments give evaluators a browser to inspect the generated app. Route failures by cause. Retry transient environment errors, debug regressions, revisit the research when a hypothesis fails, and clarify conflicting requirements <d-cite key="mccarthy2026factory,anthropic2026apps,zhang2026verification"></d-cite>.
+Take a workflow that calls several tools through the Model Context Protocol (MCP). We care about the people who wait longest. So we measure end-to-end P95 latency, the 95th percentile of individual request durations. We also track task success. A system that gives up early on difficult requests could look wonderfully fast.
+
+Before editing code, I'd have the agent identify the call sequences people actually use and record the current timings. Then we can agree on the workload, concurrency, and how much variation in success rate we'll tolerate. If a cheap, reversible probe will settle an assumption, run it. If the answer changes which users we're optimizing for, ask the person who owns the project.
+
+GitHub's Spec Kit provides a way to keep requirements, clarifications, plans, and tasks together as the implementation evolves. SWE-INTERACT studies collaboration over multiple turns. _Don't Guess, Just Ask_ looks specifically at when to clarify requirements. <d-cite key="github2026speckit,raghavendra2026sweinteract,chen2026clarification"></d-cite>
+
+Now give the next engineer a way to check the result. Keep a replay of the agreed workload that they can run against either revision. For a UI, the equivalent might be a browser test that follows a user's entire journey. StrongDM keeps some scenarios outside the implementation repository. In Anthropic's app-building experiments, evaluators could open the app in a browser. A model can flag a suspected problem in open-ended work, too. The reviewer needs a way to check what it saw. <d-cite key="mccarthy2026factory,anthropic2026apps,zhang2026verification"></d-cite>
+
+The replay tells us where to go next. A transient outage may warrant a retry. A broken tool call needs debugging. If the calls overlap but P95 barely moves, go back to the timing trace and find out what the slow requests were waiting for. If the new version saves time at the expense of success, the agreed tolerance decides whether we can accept it.
 
 <figure style="text-align: center; width: 100%;">
   <img src="{{ 'assets/img/2026-12-06-agent-project-workflows-project-loop.png' | relative_url }}" alt="A project orchestrator takes goals through specification, implementation, and independent verification. Failures loop back for research, debugging, or clarification. The run leaves an evidence record." style="width: 95%;">
   <figcaption style="font-size: 1em;">Figure 1. The orchestrator moves the project forward, and the verifier checks whether the evidence meets the acceptance criteria. The cause of a failure determines where the work resumes.</figcaption>
 </figure>
 
-## Codex, Claude Code, or a custom harness? {#implementation}
+## When does a project need a controller? {#implementation}
 
-**Start with an existing agent runtime and add orchestration as failure modes warrant it.** For a single task in one repository, start with a CLI, project instructions, tests, and Git. Add a small controller when work spans sessions or dependent tasks, or must recover after an interruption. It stores project state, launches or resumes the runtime, and normalizes its events. Codex and Claude Code can then act as interchangeable execution backends. This controller is a project-level harness for scheduling and verification.
+For one change in one repository, I'd start with Git, a test script, and the coding agent I already use. Keep the task, budget, and stopping conditions in the project. Both of these setups can run unattended.
 
-| Scenario                                              | Start with                                                                                                                                                      | What the project still needs                                                                             |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| One repository, stable workflow                       | Codex with `AGENTS.md`, `codex exec --json`, and `--output-schema`. Claude Code with `CLAUDE.md`, `claude -p --output-format stream-json`, and `--json-schema`. | A task specification, independent acceptance checks, a budget, and stopping conditions                   |
-| Multiple sessions or issues, with live status in a UI | Codex SDK or App Server, or Claude Agent SDK, with a lightweight project controller                                                                             | Dependencies, persistent checkpoints, isolated workspaces, a common event format, retries, and approvals |
-| Direct control over how the runtime executes          | A composable runtime such as the OpenHands SDK if the project needs custom context selection, tool loops, or execution environments                             | A comparison that locates the bottleneck before you replace any part of the runtime                      |
+- **Codex** reads project guidance from `AGENTS.md`. Use `codex exec --json` for events and `--output-schema` to specify the final result. <d-cite key="openai2026exec,openai2026agentsmd"></d-cite>
+- **Claude Code** uses `CLAUDE.md` for project guidance. Use `claude -p --output-format stream-json` for events and `--json-schema` for the result. <d-cite key="anthropic2026headless,anthropic2026memory"></d-cite>
 
-Both CLIs can work in non-interactive mode. Machine-readable events capture the execution trace, and structured results provide the fields needed for the next step. The project's tests and evaluations determine acceptance. Use an SDK or App Server when an interface needs live status and interactive takeover. To survive restarts, persist project state and check whether a side effect already happened before retrying. LangGraph checkpoints and Temporal durable workflows illustrate ways to implement recovery <d-cite key="openai2026exec,openai2026appserver,anthropic2026headless,anthropic2026sdk,wang2025openhands,langchain2026persistence,temporal2026workflow"></d-cite>.
+Those events can tell a script when to collect the patch. The independent replay tells us whether to keep it.
 
-## Make each run inform the next {#experience}
+The arrangement gets awkward when one session builds the candidate, a second runs the benchmark, and a third takes over after an interruption. Which commit did the second session test? Can the third safely repeat the last action?
 
-I keep three kinds of project knowledge. **Run records** capture successes, failures, configurations, versions, and logs. **Lessons** state a testable finding, when it applies, the supporting evidence, and any known counterexamples. **Project rules and tools** change how the next run behaves. Have the agent propose a rule or tool patch based on the run records. Verify the patch by reproducing the original failure and running regression cases. Keep project-specific lessons in the project, and promote lessons that hold across tasks into reusable skills.
+Anthropic's long-running agent example uses a feature list, a progress file, and Git to carry work across sessions. OpenAI's Symphony goes further, scheduling work from issues, isolating each run, and handling retries. <d-cite key="young2025longrun,openai2026symphony"></d-cite>
 
-Suppose an MCP server's latency drifts over time. Comparing one baseline run with one candidate run can give a misleading result. Record the finding, add a tool that alternates baseline and candidate runs, and add a timing regression check. The rule says **when to alternate runs**, and the tool performs the measurement consistently. A project can keep those rules in `RULES.md`, reference it in Codex's `AGENTS.md` or Claude Code's `CLAUDE.md`, or load it by task through the controller. Keep lasting rules short and testable. ACE's incremental updates and MLEvolver's retrieval and pruning of individual skills offer ways to manage accumulated experience <d-cite key="openai2026agentsmd,anthropic2026memory,zhang2025ace,tam2026mlevolver"></d-cite>.
+I'd add a small controller at the point where someone has to reconstruct those dependencies by hand. For each requirement it tracks the task, prerequisites, working copy, revision, and test evidence. It can schedule independent runs in parallel, serialize edits to shared files, cap spending, and handle timeouts. Before it resumes from a checkpoint, it checks whether the last action already took effect. LangGraph and Temporal illustrate two approaches to recovery. <d-cite key="langchain2026persistence,temporal2026workflow"></d-cite>
 
-## Let people predict, reproduce, and change the result {#handoff}
+If people need a live view and a way to take over, the controller can translate events from the Codex SDK or App Server and the Claude Agent SDK into a common format. That lets the project switch execution backends. I'd consider a runtime such as the OpenHands SDK only after a comparison traced a bottleneck to something I needed to control directly, such as context selection, the tool loop, or the execution environment. <d-cite key="openai2026appserver,anthropic2026sdk,wang2025openhands"></d-cite>
 
-Logs help with debugging. A person taking over needs a shorter path through the work. **Generate three views from the same evidence record.** In 30 seconds, show what shipped, what's blocked, and whose decision is needed. In five minutes, review the two or three decisions that mattered most, each linked to a comparison, a code diff, or a replay of a failed run. In 15 minutes, try a small exercise. Predict what will happen if you change one condition, then run the smallest case that can test your prediction.
+## A better experiment for the next run {#experience}
 
-In the MCP example, put baseline and candidate call timelines side by side. A reader should see which wait shrank, which operations must run in sequence because of data dependencies, and what happens on a timeout. To check their understanding, they can slow down a mocked tool response, predict the next bottleneck, and rerun the example. _Graph of Trace_ organizes scientific agent traces into graphs. Research on evidence graphs links key decisions to their underlying evidence, and AgentGUI measures how quickly people can find important details in a trace. Hase and Bansal evaluate explanations by how well people can predict model behavior. Shen and Tamkin's randomized study suggests measuring AI-assisted task completion and skill acquisition separately <d-cite key="graphoftrace2026,sun2026oversight,zhao2026agentgui,hase2020predict,shen2026skills"></d-cite>.
+Back to the morning and afternoon runs. Suppose the timestamps show that one MCP server's response times drifted throughout the day. I'd keep the original comparison, including the versions, settings, logs, and failed attempts. It explains why we changed the benchmark.
+
+The lesson is fairly narrow. When server latency drifts over the measurement window, the order of the runs can distort the comparison. To test that explanation, have the agent change the benchmark tool to alternate between the baseline and the candidate. Look for the original discrepancy and rerun the timing regression tests. If the apparent speedup disappears, the team has learned something useful even if it discards the patch.
+
+This is how I'd apply autoresearch to a project. The model and runtime can stay fixed while each experiment improves a test, a tool, or a decision about what to try next.
+
+I keep the measurement procedure in the tool. A short rule in `RULES.md` says when to use it and links to the experiment, including any counterexamples. The project instructions can point to that file, or the controller can load the rule for relevant tasks. I'd turn it into a reusable skill once it holds up on other tasks. ACE explores incremental updates to such guidance, and MLEvolver studies how to retrieve and prune individual skills. <d-cite key="zhang2025ace,tam2026mlevolver"></d-cite>
+
+## A handoff you can test in 15 minutes {#handoff}
+
+Imagine opening the project for the first time. How much of the agent's history would you want to read before you could make a change? I'd give the incoming engineer three ways into the same record.
+
+**In 30 seconds, find the decision.** Which version shipped? Is the speedup still in dispute? Who can decide whether a change in success rate is acceptable?
+
+**In five minutes, inspect the comparison.** Put the two call timelines side by side. Mark the calls that now overlap and the one that still waits for an earlier result. Link the two or three consequential decisions to their diffs, failed replays, or measurements. Include what happened on timeout.
+
+**In 15 minutes, try to break the explanation.** Slow down one mocked tool. Before running the replay, predict which call will now determine when the request finishes. If the trace surprises you, you have a specific question to take back to the author.
 
 <figure style="text-align: center; width: 100%;">
   <img src="{{ 'assets/img/2026-12-06-agent-project-workflows-handoff.png' | relative_url }}" alt="One evidence record supports three views: project status, key decisions, and a small reproducible experiment. The new owner predicts an outcome, reruns the experiment, and changes one condition." style="width: 95%;">
   <figcaption style="font-size: 1em;">Figure 2. The handoff starts with status and leads to evidence and a runnable example. A prediction followed by a rerun tests whether the new owner understands the project.</figcaption>
 </figure>
 
-## How to evaluate this design {#evaluation}
+Finding an event in a trace and understanding its consequences are different skills. _Graph of Trace_ organizes scientific agent runs as graphs. Evidence graphs connect decisions to observations, and AgentGUI measures how quickly people can locate details. <d-cite key="graphoftrace2026,sun2026oversight,zhao2026agentgui"></d-cite>
 
-Hold the base model, project set, and total budget fixed. Compare a native CLI with acceptance scripts against the same CLI with persistent orchestration. Then hold the orchestrator fixed and compare runs with and without rule and tool updates. On new projects, measure how often the complete set of requirements passes, total cost, recovery from failures, and how often and how long people intervene. Run a blind handoff test as well. Give engineers equal reading time with either a standard execution summary or the evidence views, then measure whether they can find a defect, reproduce a key result, and make a small change. RoadmapBench's cross-version tasks, E2E-SWE's repository construction, and EvoLink-Bench's interdependent task streams provide three evaluation designs to draw from <d-cite key="xu2026roadmap,ding2026e2e,chen2026evolink"></d-cite>.
+The prediction exercise borrows a question from Hase and Bansal's work on explanations. Can someone anticipate what a system will do next? Shen and Tamkin's randomized study also gives us reason to measure what a person learned separately from whether they completed an AI-assisted task. <d-cite key="hase2020predict,shen2026skills"></d-cite>
 
-A project is ready to hand over when someone can verify the result, explain the decisions that shaped it, and make the next change.
+## Would the extra work pay off? {#evaluation}
+
+I'd run two comparisons with the same base model, project set, and total budget. First, give the same CLI and acceptance scripts to both groups and add persistent scheduling to one. Then keep the controller fixed and let only one group update its tools and rules.
+
+On fresh projects, measure how often all requirements pass, how often work resumes after a failure and how long recovery takes, total spending, and how often and for how long a person intervenes. RoadmapBench offers tasks across versions, E2E-SWE asks agents to build repositories, and EvoLink-Bench supplies streams of interdependent tasks. <d-cite key="xu2026roadmap,ding2026e2e,chen2026evolink"></d-cite>
+
+For the handoff itself, I'd run a blind test. Give engineers equal time with either a conventional summary or the linked evidence. Ask each person to find a defect, reproduce a result, and make a small change. In the latency project I'd especially like to see who checks the timestamps before recommending that we ship.
