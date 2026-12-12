@@ -37,33 +37,33 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/blog/";
               },
-            },{id: "post-how-agent-teams-work-delegation-communication-and-accountability",
+            },{id: "post-how-agent-teams-ship-software",
         
-          title: "How Agent Teams Work: Delegation, Communication, and Accountability",
+          title: "How Agent Teams Ship Software",
         
-        description: "A React dashboard migration from Webpack to Vite shows how an agent team investigates a problem, sets a goal, tests its approach, and revises its work. Engineering reports from Anthropic and OpenAI show how research tasks fit inside a larger project and how their findings change what happens next.",
+        description: "The build passes. A bookmarked report returns 404. Who investigates, who can approve the fix, and when can the next team safely start work?",
         section: "Posts",
         handler: () => {
           
             window.location.href = "/blog/2026/agent-project-coordination/";
           
         },
-      },{id: "post-the-experiment-loop-behind-autoresearch-and-rsi",
+      },{id: "post-from-autoresearch-to-rsi-who-proposes-the-next-experiment",
         
-          title: "The Experiment Loop Behind Autoresearch and RSI",
+          title: "From Autoresearch to RSI: Who Proposes the Next Experiment?",
         
-        description: "Autoresearch and recursive self-improvement share an architecture for proposing, running, and verifying experiments. The difference is what gets updated, and who runs the next round.",
+        description: "An agent keeps finding better training scripts. How would we test whether it’s also getting better at choosing experiments?",
         section: "Posts",
         handler: () => {
           
             window.location.href = "/blog/2026/autoresearch-rsi/";
           
         },
-      },{id: "post-how-can-an-agent-finish-a-project-you-can-still-take-over",
+      },{id: "post-taking-over-a-project-from-a-coding-agent",
         
-          title: "How Can an Agent Finish a Project You Can Still Take Over?",
+          title: "Taking Over a Project from a Coding Agent",
         
-        description: "Project-level autoresearch needs a way to define requirements, verify results independently, learn from each run, and hand the evidence back to a person. When are Codex or Claude Code enough, and when does a project need orchestration?",
+        description: "An agent reports a speedup. Could the next engineer tell whether the code got faster or the server was simply less busy that afternoon?",
         section: "Posts",
         handler: () => {
           
