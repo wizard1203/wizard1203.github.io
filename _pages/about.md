@@ -11,7 +11,7 @@ profile:
     <p>coolzhtang at gmail dot com</p>
 
 selected_papers: false # includes a list of papers marked as "selected={true}"
-social: true  # includes social icons at the bottom of the page
+social: true # includes social icons at the bottom of the page
 clustrmaps_in_content: true
 ---
 
@@ -45,7 +45,7 @@ I'm open for academic collaborations. If you are interested, please feel free to
 
 See [all news](/news/) for more details.
 
-
+- **2026.12**: I released [Agent Repair Skills](https://github.com/wizard1203/Agent-Repair-Skills), a collection of 13 skills for diagnosing and fixing agent failures. [Blog post](/blog/2026/agent-repair-skills/) · [中文](/blog/2026/agent-repair-skills/zh/)
 - **2026.04**: We have one paper about injecting agentic memory into LLM model parameters, accepted on ICML 2026 workshop.
 - **2026.04**: We have two papers studying distributed training system efficiency and fault tolerance, accepted on MLsys 2026 and ICML 2026.
 - **2026.04**: We have some papers studying how data synthesis/augmentation influences LLM finetuning/safety, accepted on ICML 2026 workshop.
@@ -85,15 +85,18 @@ The $\star$ represents equal contribution, 📧 corresponding author.
 ## Professional Activities
 
 **Invited Area Chair:**
+
 - NeurIPS 2025
 - ACL ARR 2025 October
 - ICML 2026
 
 **Invited Program Committee Member (Reviewer):**
+
 - Machine Learning: KDD'23-26, ICML'22-26, NeurIPS'22-24, ICLR'23-26, AAAI'23-25, AISTATS'23-25, UAI'22, IJCAI'22, COLM'25, ACL'25-26, EMNLP'25
 - Networking & Systems: HPCC'21, ICDCS'22-23, ICPADS'22, IWQOS'23-24
 
 **Invited Journal Reviewer:**
+
 - IEEE TPAMI, TMLR, TNNS, JAIR, Neural Networks, Machine Learning, TACO, TPDS, JSAC, ToN, TNSE, TIST, IEEE Network, JPDC, ACM Computing Surveys
 
 ## Honors and Awards
@@ -109,6 +112,7 @@ The $\star$ represents equal contribution, 📧 corresponding author.
 ## Teaching
 
 **Teaching Assistant at HKBU:**
+
 - 2023 Spring: COMP7940 Cloud Computing
 - 2022 Fall: COMP7015 Artificial Intelligence
 - 2022 Spring: COMP7550 IT Project Management
