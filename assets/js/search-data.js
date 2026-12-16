@@ -37,11 +37,11 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/blog/";
               },
-            },{id: "post-should-an-agent-try-again-change-reviewers-or-check-the-rejects",
+            },{id: "post-13-common-llm-agent-problems-and-the-skills-that-address-them",
         
-          title: "Should an Agent Try Again, Change Reviewers, or Check the Rejects?",
+          title: "13 Common LLM Agent Problems and the Skills That Address Them",
         
-        description: "A four-character title, a late footstep, and two votes to approve. How I turned thirteen recurring problems into skills an agent can choose as it works.",
+        description: "Identify a failure by its symptoms, apply the matching Agent Skill and check the result against the original request.",
         section: "Posts",
         handler: () => {
           
