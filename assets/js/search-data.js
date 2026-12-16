@@ -37,11 +37,11 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/blog/";
               },
-            },{id: "post-13-common-llm-agent-problems-and-the-skills-that-address-them",
+            },{id: "post-diagnosing-and-addressing-13-common-llm-agent-failures",
         
-          title: "13 Common LLM Agent Problems and the Skills That Address Them",
+          title: "Diagnosing and Addressing 13 Common LLM Agent Failures",
         
-        description: "Identify a failure by its symptoms, apply the matching Agent Skill and check the result against the original request.",
+        description: "Each section defines a failure, specifies a procedure and a verification criterion, and gives three examples. All numerical examples are illustrative.",
         section: "Posts",
         handler: () => {
           
