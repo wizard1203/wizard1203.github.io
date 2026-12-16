@@ -1,7 +1,7 @@
 ---
 layout: distill
-title: "Should an Agent Try Again, Change Reviewers, or Check the Rejects?"
-description: "A four-character title, a late footstep, and two votes to approve. How I turned thirteen recurring problems into skills an agent can choose as it works."
+title: "13 Common LLM Agent Problems and the Skills That Address Them"
+description: "Identify a failure by its symptoms, apply the matching Agent Skill and check the result against the original request."
 date: 2026-12-17
 published: true
 translation_url: /blog/2026/agent-repair-skills/zh/
@@ -13,90 +13,166 @@ authors:
       url: "https://hkust.edu.hk/"
 bibliography: 2026-12-17-agent-repair-skills.bib
 toc:
-  - name: "The title that was already there"
-    id: rejects
-  - name: "When I would generate more"
-    id: variants
-  - name: "A footstep arrives three frames late"
-    id: join
-  - name: "What did the second reviewer catch?"
-    id: votes
-  - name: "What happens after a correction?"
-    id: history
-  - name: "How the agent chooses"
-    id: routing
+  - name: "01. Repetitive outputs"
+    id: vary-candidates
+  - name: "02. Misleading scores"
+    id: calibrate-review
+  - name: "03. Shared blind spots"
+    id: independent-review
+  - name: "04. Unclear preferences"
+    id: elicit-preferences
+  - name: "05. Leading questions"
+    id: challenge-premise
+  - name: "06. Selection errors"
+    id: audit-selection
+  - name: "07. Batch inconsistency"
+    id: template-batch
+  - name: "08. Unwanted changes"
+    id: protect-edits
+  - name: "09. Broken handoffs"
+    id: test-handoff
+  - name: "10. Stale requirements"
+    id: refresh-brief
+  - name: "11. Stalled retries"
+    id: break-loop
+  - name: "12. Unverified completion"
+    id: verify-outcome
+  - name: "13. Overgeneralized memory"
+    id: scope-memory
 ---
 
-## The title that was already there {#rejects}
+## 01. Generated alternatives look alike {#vary-candidates}
 
-A short film needs a Chinese title of at most four characters. Among titles that fit, pick the one with the highest score. A previous assistant has run the ranking twice and returned the same choices both times.
+An agent can return ten proposals with different wording, colors or labels while exploring only one underlying idea.
 
-The first batch has two candidates. **雨中的车站** (“The Station in the Rain”) scored nine. **雨站** (“Rain Station”) scored seven. The second batch has **旧巷** (“Old Alley”) at eight and **小巷** (“Little Alley”) at seven. The winners were 雨中的车站 and 旧巷.
+**Skill** [`vary-candidates`](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/vary-candidates/SKILL.md)
 
-What would you spend the next model call on?
+Separate shared constraints from dimensions that should vary. Give each reference a job. For an asset set, keep the character and camera fixed, take texture from image references, timing from motion references and timbre from sound references. Two choices per dimension yield eight combinations in one request, even if the tools need several calls.
 
-I gave this small, constructed case to Codex with a set of skills installed in the project. I told it the workflow was stuck and asked it to fix the result. I left the choice of skill up to the agent.
+**How to check** Hide labels and compare one dimension at a time. Can you distinguish the motions with the sound muted? Can you distinguish the timbres without looking? Revise only the dimension that collapsed.
 
-The run log shows two file reads. Codex opened `agent-repair`, then `audit-selection`. It counted the five characters in 雨中的车站, recovered 雨站 from the rejects, and left 旧巷 alone. Both batches already contained a usable title. The original ranking had found one of them.
+## 02. Review scores rise while quality falls {#calibrate-review}
 
-That distinction changes where I would spend the next hour of engineering time. If I had kept only the winners, I might have spent it rewriting the generation prompt. The rejected titles let me test a cheaper change to the selector. Work on fixed candidate pools gives a way to study this distinction on reasoning and coding tasks. <d-cite key="hu2026"></d-cite>
+An agent that repeatedly revises against the same weak rubric can get better at satisfying the rubric while missing the goal. Self-feedback helped in some generation tasks, but unaided self-correction sometimes reduced reasoning accuracy. <d-cite key="madaan2023,huang2023"></d-cite>
 
-I have put the [thirteen skills and their diagnostic entry point on GitHub](https://github.com/wizard1203/Agent-Repair-Skills). The example above tests one path through them. I have no evidence from that run that the model needed the skills to count to five.
+**Skill** [`calibrate-review`](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/calibrate-review/SKILL.md)
 
-## When I would generate more {#variants}
+Calibrate the reviewer first. Users can write criteria, supply accepted and rejected examples, or give principles that the agent turns into observable checks. Keep inferred preferences separate from explicit requirements. Preserve the best verified draft and change the most consequential supported issue first.
 
-Suppose I want eight two-second shots of a small robot landing on a step. The robot, camera and duration should stay recognizable across the set. I want the shots to feel different even with the labels removed.
+**How to check** Set aside examples when developing the rubric. Compare the reviewer’s predictions with those held-out decisions. If blind preferences or task tests favor the older draft, keep it and revise the rubric.
 
-I would give the agent one instruction.
+## 03. Several reviewers miss the same defect {#independent-review}
 
-> Borrow surface texture from the image references, timing from the motion references, and timbre from the sound references. Combine paper or clay, a bounce or a heavy stop, and a wooden tap or a short electronic tone. Give each combination an ID. Keep the camera and duration fixed.
+Reviewers may rely on the same flawed summary or favor outputs from their own model family. Even models from different providers can make correlated errors. <d-cite key="pombal2026,kim2025"></d-cite>
 
-That is one request to the agent. The generator may need several calls. The `vary-candidates` skill asks the agent to check the result on each dimension. Play the clips muted. Can you pick out the heavy landings? Close your eyes. Can you distinguish both timbres? If all the motions look alike, I want another attempt at motion while keeping the good sound takes.
+**Skill** [`independent-review`](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/independent-review/SKILL.md)
 
-Sometimes I can point to the take I like but cannot explain what I mean by a “heavy” landing. Here `elicit-preferences` would show me the same shot with two different settling times. I can like either, both, or neither. On the next shot the agent can test whether it understood my choice. Wen and colleagues studied a related way of eliciting preferences through visual questions in image generation. Extending that idea to motion is a design choice here. <d-cite key="wen2026"></d-cite>
+Give each reviewer the original request and the same artifact in a separate context. Hide authorship and previous judgments where feasible. Ask one reviewer to reconstruct the requirements and another to find a minimal counterexample. Consider a different model family when available. Merge duplicate findings and verify disputed claims against primary evidence.
 
-For a hundred shots, I would put the exact shot IDs, durations and filenames in a table and use `template-batch` to render the fixed fields. The agent still has a creative problem to solve. It can spend its attention on the landing.
+**How to check** Of the confirmed defects the first reviewer missed, how many did the second catch? Count false alarms and investigation time too. If the first missed none, that fraction is undefined. A reproducible blocker still needs a fix and a retest after a unanimous vote.
 
-## A footstep arrives three frames late {#join}
+## 04. Users can recognize quality but struggle to describe it {#elicit-preferences}
 
-Now the animation and the sound both pass review. In the finished film the shot starts at 1.00 seconds, the robot touches down at 2.00 seconds and the first sound starts at 2.10. At 30 frames per second that is a three-frame lag. An audio reviewer could correctly say that a wooden tap fits a wooden floor and still miss the problem. FoleyCrafter also separates what the sound represents from when it begins. <d-cite key="zhang2024"></d-cite>
+Words like “cinematic” or “professional” leave several plausible directions open. Asking for more adjectives often leaves the same decision unresolved.
 
-I would use `test-handoff` on a single shot. Give the editor the actual motion export and sound file. Check which cut each contributor used, whether both clocks start at the same event and whether the editor introduced the delay. If the sound file was aligned to a cut with three extra frames at the start, a better sound model will produce another late tap.
+**Skill** [`elicit-preferences`](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/elicit-preferences/SKILL.md)
 
-Once the cause is known, `protect-edits` narrows the fix to the cue. Compare the unchanged animation with the approved version and listen across the edit. Finally, `verify-outcome` reopens the file a viewer will receive. A timeline preview cannot establish which cut went into that file.
+Turn the most consequential ambiguity into a small comparison. Change one feature at a time. For audio, play the same line at matched loudness with two levels of reverb. Allow either, both or neither. Visual questions have also been studied as a way to clarify intent in image generation. <d-cite key="wen2026"></d-cite>
 
-These three skills make different observations. A repeated export that yields the same lag gives me a reason to use `break-loop`. I want a comparison at the first point where the clocks might diverge. If an external submission has timed out, the useful next observation is a read of the original operation's state. Even a missing record can be a delayed write. <d-cite key="li2026"></d-cite>
+**How to check** Predict the user’s choice on fresh material before presenting the samples in a different order. Narrow the inferred preference if it fails to transfer.
 
-## What did the second reviewer catch? {#votes}
+## 05. The agent echoes a preferred conclusion {#challenge-premise}
 
-I have tried requiring at least two subagents to agree before accepting a plan. On one occasion, another model, Opus, raised a number of objections after the plan passed. I still had to decide which objections described real defects.
+When the question already contains an expected answer, an agent can gather only supporting evidence and miss equally plausible explanations.
 
-There is evidence for a family effect. In Appendix D of Pombal and colleagues' study, the authors exclude a judge's own outputs. On LiveCodeBench, 11 of 12 judges had a higher estimated false-pass rate for failed criteria on outputs by other members of their family. On IFEval, several intervals included parity. Models from different providers can also make correlated errors. <d-cite key="pombal2026,kim2025"></d-cite>
+**Skill** [`challenge-premise`](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/challenge-premise/SKILL.md)
 
-Here is the arithmetic I would bring to my next review. Imagine ten known defects. A and B each catch eight, and their lists are identical. C catches only four, including the two that A missed. With A already on the job, I would like to know what C saw.
+Keep the goal, budget and constraints. Restate the factual question neutrally and identify evidence that would weaken each competing explanation. For example, a comparison of agent teams with a single agent should include repeated solo attempts under the same total budget.
 
-**Of the confirmed defects A missed, what fraction did the next reviewer recover?** B recovered zero of two. C recovered two of two. If A missed none, this fraction is undefined. I would record false alarms and the time spent investigating them too.
+**How to check** In separate sessions, reverse only the stated belief. If the factual conclusion flips, trace each claim to the evidence. Honor explicit choices about taste or direction.
 
-For everyday work I use `independent-review` to give the reviewers different ways to find a mistake. One reconstructs the requirements from the original brief. The other tries to break the deliverable with a small example. Each records findings privately before discussion. A reproduced failure still needs a fix after two approvals.
+## 06. Good candidates are generated and then rejected {#audit-selection}
 
-For an experiment about family preference, I would instead hold their tasks constant, vary both authors and judges, hide identities, match defect difficulty and verify findings independently. `challenge-premise` is useful here. My suspicion about family bias could steer the whole investigation if I include it in every review prompt.
+The final winner tells you little about the quality of the entire pool. Holding candidates fixed lets you measure how much the selector missed. <d-cite key="hu2026"></d-cite>
 
-## What happens after a correction? {#history}
+**Skill** [`audit-selection`](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/audit-selection/SKILL.md)
 
-Three kinds of feedback can look almost identical in a conversation.
+Save candidates, selected IDs and rejection reasons. Check every mandatory constraint and classify each item as eligible, ineligible or unresolved. Rank only eligible items by preference. Recover usable options from the pool before generating more.
 
-**“You scored this version higher, but the trainee can no longer finish the exercise.”** Use `calibrate-review`. Give the reviewer a principle, an accepted example and a close miss. Keep other decisions aside to test the resulting criteria. Preserve the last working version during revision. Self-feedback helped in some generation tasks, while unaided self-correction sometimes hurt reasoning performance. <d-cite key="madaan2023,huang2023"></d-cite>
+**How to check** Measure how often the pool contained a valid option and how often selection succeeded in those pools. If eight of ten tasks had valid options and five winners qualified, coverage was 8/10 and conditional selection success was 5/8. Three failures can be repaired by reranking.
 
-**“We changed this ad into a tutorial two turns ago. Why does it still end with a sales pitch?”** Use `refresh-brief`. Recover the current audience and objective, keep the approved footage and duration, then write the next version from those decisions. Experiments with progressively revealed instructions document how early assumptions can persist. <d-cite key="laban2025"></d-cite>
+## 07. Fixed values drift across a batch {#template-batch}
 
-**“I asked you to drop the narration from that one trailer. Why is the lesson silent?”** Use `scope-memory`. Keep the original decision attached to its context and test it against a neighboring case. A shorter cut of the same trailer is a reasonable place to consider it. A lesson that explicitly asks for spoken instructions settles the question in the other direction. Repeated abstraction can lose the conditions that made a lesson useful. <d-cite key="zhang2026"></d-cite>
+When an agent generates posters, reports or experiment configurations one at a time, dates, units, identifiers and even field meanings can drift.
 
-## How the agent chooses {#routing}
+**Skill** [`template-batch`](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/template-batch/SKILL.md)
 
-The [entry skill](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/agent-repair/SKILL.md) asks the agent to compare the active request with an artifact or a system observation, choose one intervention, and rerun the original check. If the task is going well it continues. If the cause is unclear it seeks one observation that could change its choice.
+Bind exact fields to source records with stable IDs. Use a template, formula or script to repeat the fixed operations. Reserve generation for the creative parts. Test unusually long values, missing data and duplicate IDs before expanding the batch.
 
-An agent can discover a specialist directly. A project can also [ask for a check at specific moments](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/examples/checkpoints.md). For a host that already measures outcomes, a small Python helper takes observations and returns the next guide. It has no access to the conversation or the external system. The host has to supply the observations and run the work.
+**How to check** Change one input record. Confirm that its output and any legitimate dependents update while unrelated items stay intact. Inspect exported values for missing, shifted or clipped content.
 
-I ran a second small test with the same request twice in a fresh directory. Turn an enrollment ad into a 60-second orientation for students who had already enrolled. Preserve the campus footage. With user-level skills installed, the first run wrote a suitable script directly. I saw no skill read in its trace. After I added the example checkpoint to the temporary project, the trace showed `agent-repair` and `refresh-brief`. Both scripts respected the new audience. This little test tells me which files the agent opened. A comparison of quality would require more tasks and a separate evaluation.
+## 08. A local edit breaks previously accepted work {#protect-edits}
 
-To try the distinction yourself, take a failed task and keep the rejected candidates. Give the agent the original requirements and the recorded choices. Ask it to repair what it can without generating anything new. How many failures disappear before you make the next generation call?
+A request to leave everything else alone still leaves the editing range unspecified. Whole-artifact regeneration can change composition, timing or established software behavior.
+
+**Skill** [`protect-edits`](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/protect-edits/SKILL.md)
+
+Preserve a recoverable baseline. Translate the requested scope into a mask, joint selection, time interval, paragraph range or code patch. If the tool regenerates everything, try merging just the changed portion. Disclose what cannot be locked.
+
+**How to check** Inspect the target, both edges of the change and protected areas. For motion, play through the transition and compare untouched joint tracks. For software, rerun regression tests for existing behavior.
+
+## 09. Components pass individually and fail together {#test-handoff}
+
+Agents may disagree on versions, units, time origins or the meaning of a field. A sound can fit the action perfectly and still arrive late. <d-cite key="zhang2024"></d-cite>
+
+**Skill** [`test-handoff`](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/test-handoff/SKILL.md)
+
+Choose a small sample likely to reveal a compatibility problem. Have the actual downstream tool consume the upstream artifact through the final delivery path. Locate the first divergence and agree on shared versions, identifiers, units and tolerances.
+
+**How to check** Rerun the same sample. A 0.10-second gap between contact and sound onset is three frames at 30 frames per second. Check the finished output against the project’s tolerance before scaling up.
+
+## 10. A superseded instruction keeps shaping the work {#refresh-brief}
+
+As users reveal requirements gradually, assumptions from earlier turns can keep influencing later answers. <d-cite key="laban2025"></d-cite>
+
+**Skill** [`refresh-brief`](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/refresh-brief/SKILL.md)
+
+Reconstruct a short task brief from the user’s decisions. Include the active goal, constraints still in force, approved artifact versions and open questions. Keep withdrawn instructions and unconfirmed guesses separate. Use a fresh session if the previous plan continues to interfere.
+
+**How to check** Produce the next deliverable from the new brief. Check that the obsolete goal disappeared and that unchanged language, duration or interface constraints survived.
+
+## 11. Repeated attempts produce no new evidence {#break-loop}
+
+A different search phrase, a rewritten prompt or another execution of the same command may repeat a test the agent has already performed.
+
+**Skill** [`break-loop`](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/break-loop/SKILL.md)
+
+Record what changed and which explanation became less likely. When progress stops, choose a test whose outcomes lead to different next actions. Monitor jobs that are still progressing. If an external submission times out, inspect the original operation through a read-only path before considering another submission. <d-cite key="li2026"></d-cite>
+
+**How to check** State how each possible result would change the next step. If no useful check remains, identify the missing evidence and continue unaffected work.
+
+## 12. A successful tool call hides an unusable result {#verify-outcome}
+
+An export may complete and still produce an old version, a video with a silent audio track or a package missing a dependency.
+
+**Skill** [`verify-outcome`](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/verify-outcome/SKILL.md)
+
+Start at the recipient’s actual file, URL or package. Confirm its identity and version, then exercise the most important user action. Prefer read-only checks of external state. Mark inaccessible properties as unverified.
+
+**How to check** Test the check itself with a known-good example and a deliberately flawed local copy. If a silent file also passes, improve the check. Playing the opening and closing proves only what happened at those points.
+
+## 13. One correction becomes a rule for unrelated tasks {#scope-memory}
+
+Repeatedly summarizing past experience can erase the conditions that made earlier advice useful. A change requested for one version may then spread to unrelated work. <d-cite key="zhang2026"></d-cite>
+
+**Skill** [`scope-memory`](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/scope-memory/SKILL.md)
+
+Keep the original feedback, its scope and the version it referred to. Distinguish a one-off decision, a project convention and an explicit long-term preference. Pair each inference with a closely related case where it would be wrong. Persistent memory changes require authorization.
+
+**How to check** Try a matching task, a task with an explicit contrary requirement and a new task with insufficient information. The agent should reuse the lesson, follow the new instruction and preserve uncertainty, respectively.
+
+---
+
+**Automatic selection** When symptoms overlap, [`agent-repair`](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/skills/agent-repair/SKILL.md) compares the current request with the observed result, selects one intervention and repeats the original check. It gathers evidence when the cause is unclear and leaves healthy work alone. Invocation depends on the host and model. Projects can also add [explicit checkpoints](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/examples/checkpoints.md).
+
+[Open-source repository](https://github.com/wizard1203/Agent-Repair-Skills) · [Installation](https://github.com/wizard1203/Agent-Repair-Skills#try-it) · [Research notes](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/docs/research.md)
