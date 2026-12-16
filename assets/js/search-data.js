@@ -37,7 +37,18 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/blog/";
               },
-            },{id: "post-how-agent-teams-ship-software",
+            },{id: "post-should-an-agent-try-again-change-reviewers-or-check-the-rejects",
+        
+          title: "Should an Agent Try Again, Change Reviewers, or Check the Rejects?",
+        
+        description: "A four-character title, a late footstep, and two votes to approve. How I turned thirteen recurring problems into skills an agent can choose as it works.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/agent-repair-skills/";
+          
+        },
+      },{id: "post-how-agent-teams-ship-software",
         
           title: "How Agent Teams Ship Software",
         
