@@ -37,7 +37,18 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/blog/";
               },
-            },{id: "post-diagnosing-and-addressing-13-common-llm-agent-failures",
+            },{id: "post-closed-loop-decisions-for-agents-across-60-failure-cases",
+        
+          title: "Closed-Loop Decisions for Agents Across 60 Failure Cases",
+        
+        description: "Which mistakes call for a better skill, and which require a runtime guarantee? Six decisions connect sixty examples, each with a remedy and a test.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/agent-decision-loop/";
+          
+        },
+      },{id: "post-diagnosing-and-addressing-13-common-llm-agent-failures",
         
           title: "Diagnosing and Addressing 13 Common LLM Agent Failures",
         
