@@ -29,6 +29,8 @@ toc:
     id: learn
   - name: "Replay and test"
     id: replay
+  - name: "2025–2026 research"
+    id: evidence
 _styles: |
   d-article h2, d-article h3, d-article h4 { scroll-margin-top: 90px; }
   d-article h4[id^="case-"] { margin: 1.5rem 0 0.55rem; padding-top: 1rem; border-top: 1px solid var(--global-divider-color); font-size: 1.08em; line-height: 1.5; }
@@ -65,6 +67,8 @@ The [previous article](https://wizard1203.github.io/blog/2026/agent-repair-skill
 One task recurs throughout. A 60-second promotion (v7) becomes an internal Chinese onboarding preview (v8), then a lesson for new support hires (v9). Brief versions, drafts D1 and D2 and the old render order R7 have separate identities. Examples illustrate possible branches. Numbers are teaching assumptions.
 
 Each case identifies where to intervene first. The **Skill** line describes a teachable procedure and links relevant specialists where available. The **Harness** line specifies an executable check or interface change. Cases without a specialist link fall outside the current catalog. Each test is a proposed check.
+
+[Jump to 13 perspectives and 43 studies from 2025–2026](#evidence)
 
 <div id="case-finder" hidden></div>
 <script defer src="/assets/js/agent-case-finder.js"></script>
@@ -634,3 +638,135 @@ Use [`refresh-brief`](https://github.com/wizard1203/Agent-Repair-Skills/blob/mai
 **For each incident, find the earliest divergence.** Trace the objective, evidence, action, result and independent check. Repair the first broken link. Replay a case that must pass and a case that must be refused.
 
 [Repository](https://github.com/wizard1203/Agent-Repair-Skills) · [Bilingual case matrix](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/docs/decision-loop.csv) · [Routing limits](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/docs/routing.md)
+
+## 7. Interdisciplinary evidence for agent and harness design (2025–2026) {#evidence}
+
+**Which part of a decision does an intervention change?** A user replaces an advertisement with a training video, yet the old script goes to a paid renderer. The worker may have missed the update, retrieved an old preference, or retained the power to commit after cancellation. The same output calls for three different checks on event delivery, memory scope and write authority.
+
+This chapter organizes 43 studies from 2025–2026 into 13 perspectives. **Who decides? What information do they have? Who gets resources? When may a change take effect? Can the feedback be trusted?** Each section separates reported evidence from a proposed test. Some papers invoke a discipline explicitly. Others examine a related mechanism. The groupings and case links are our interpretation.
+
+This narrative review selects public primary sources through December 19, 2026 with an identifiable mechanism or comparison. It includes human studies, model experiments, system measurements and design proposals, including preprints. We retain negative results and uncertainties. We neither pool effects across benchmarks nor claim independent replication.
+
+[Study index](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/docs/evidence-2025-2026.md) · [Annotated evidence in Chinese](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/docs/evidence-2025-2026.zh-CN.md) · [Evidence CSV](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/docs/evidence-2025-2026.csv)
+
+[Organization design](#study-management) · [Behavior and human–computer interaction](#study-behavior) · [Cognitive psychology](#study-cognition) · [Information retrieval](#study-context) · [Economics and decision theory](#study-economics) · [Game theory and incentives](#study-game) · [Control and operations research](#study-control) · [Data engineering](#study-alignment) · [Real-time systems](#study-time) · [Distributed systems](#study-concurrency) · [Reliability engineering](#study-recovery) · [Measurement and statistics](#study-measurement) · [Software engineering](#study-engineering)
+
+### 7.1　Organization design · Who should be able to demand a revision? {#study-management}
+
+Organizational design allocates access to evidence and authority to block work. [EIB-Learner](https://aclanthology.org/2025.emnlp-main.623.pdf) found that pruning communication can also remove complementary evidence. In 43 matched pairs of product reports, allowing up to two mandatory revisions in [Loop-Back Authority](https://arxiv.org/html/2609.14767v2) added 51.5% token use without a significant difference in the overall score. [Agensh](https://arxiv.org/html/2609.26781v1) increased worker counts under a six-hour limit on five software tasks. Compute varied. Forced delegation trailed direct retrieval in 21 of 32 configurations in [Lost in Delegation](https://arxiv.org/html/2611.16526v1).
+
+**Proposed test.** Require a reproducible failed check, an artifact location and a stopping condition for each mandatory revision. Hold the evidence and budget constant. Compare advisory and mandatory revision on net repairs and delay. Vary delegation in a separate comparison.
+
+Related cases　[03](#case-03) · [21](#case-21) · [23](#case-23) · [30](#case-30) · [41](#case-41) · [43](#case-43) · [45](#case-45) · [53](#case-53) · [55](#case-55)
+
+### 7.2　Behavior and human–computer interaction · When does human oversight help? {#study-behavior}
+
+In [Human Oversight](https://arxiv.org/html/2604.04918v2), 48 people completed 192 sessions. Fewer problematic actions arose in the two plan-review conditions. Across all conditions, users stopped only 29 of the 138 problematic actions that reached execution. In a separate study with 48 people, [When Should Users Check?](https://arxiv.org/html/2510.05307v4) found that checkpoints saved time for early errors but added 4.5% for late errors. In [Adaptive Prompt Elicitation](https://arxiv.org/html/2602.04713v2), 128 people rated intent fit at 21.84 out of 28 with visual elicitation versus 18.23 with self-written prompts. An intervention in [Contextual Sycophancy](https://arxiv.org/html/2605.18372v2) reduced exact copying of mistaken ranks without a significant gain in final ranking accuracy.
+
+**Proposed test.** Offer two clips that differ only in pacing and allow rejection of both. Scope the chosen preference to the project. Check recipients and release authority separately. Measure fit, time, frequency of problematic actions and the share intercepted once they arise.
+
+Related cases　[01](#case-01) · [02](#case-02) · [06](#case-06) · [07](#case-07) · [08](#case-08) · [09](#case-09) · [17](#case-17) · [33](#case-33) · [35](#case-35) · [45](#case-45) · [51](#case-51) · [54](#case-54)
+
+### 7.3　Cognitive psychology · When does an old example interfere? {#study-cognition}
+
+[CDMem](https://aclanthology.org/2025.naacl-industry.80.pdf) retrieved examples by task and environment. Mean success across 134 ALFWorld environments reached 85.8% versus 80.6% with fixed examples. On 45 repository issues [CTIM-Rover](https://aclanthology.org/2025.realm-1.30.pdf) reached 40% versus 42% for its baseline. [Useful Memories](https://arxiv.org/html/2605.12978v2) documented losses on previously solvable problems after repeated rewrites. The system evaluated in [Oblivion](https://arxiv.org/html/2604.00131v3) gained 1.6 percentage points over its baseline on one model and lost 6.4 on another.
+
+**Proposed test.** Store the audience, UI version, reason and first occurrence behind “hold the refund button for one extra second.” Change the audience, change the interface, then withdraw the preference. Test each separately. Lower retrieval weight cannot establish deletion.
+
+Related cases　[12](#case-12) · [13](#case-13) · [16](#case-16) · [17](#case-17) · [18](#case-18) · [19](#case-19) · [59](#case-59)
+
+### 7.4　Information retrieval · Which evidence should survive compression? {#study-context}
+
+In software repair, [The Complexity Trap](https://arxiv.org/abs/2508.21433v3) found that hiding older observations could match the solve rate of generated summaries. [Context-Folding](https://arxiv.org/abs/2510.11967v1) trained agents to open and fold subtasks, using a peak window limit of 32K against 327K for long-context ReAct. [Chronos](https://arxiv.org/abs/2603.16862v1) maintains separate indexes for events and original dialogue turns. These interventions change different quantities. A smaller active window need not produce an equal reduction in total cost.
+
+**Proposed test.** Move retrievable logs out first. Retain active constraints and links to the source. Place “no narration for v7 only” at three positions. Test durable storage, retrieval, prompt inclusion and correct application separately.
+
+Related cases　[04](#case-04) · [11](#case-11) · [12](#case-12) · [13](#case-13) · [14](#case-14) · [15](#case-15) · [16](#case-16) · [18](#case-18) · [58](#case-58)
+
+### 7.5　Economics and decision theory · What is one more question worth? {#study-economics}
+
+[Value of Information](https://aclanthology.org/2026.acl-long.1987.pdf) priced clarification in a mixed-stakes Twenty Questions experiment. At cost 0.05, its policy earned 5.01 against 3.65 for five fixed questions. At cost 0.20 it earned −0.96 against zero for silence. Across four simulated domains, [Ask Less Ask Better](https://arxiv.org/html/2610.24411v1) capped optional questions at three. That saved 36% of estimated attention cost and retained 80% of the gain over asking nothing. [BEACON](https://arxiv.org/html/2510.15945v1) studied when to stop sampling answers.
+
+**Proposed test.** Identify which action would change under each likely reply. Compare expected rework with interruption cost. Evaluate facts available from records, facts only the user knows and actions requiring explicit approval separately.
+
+Related cases　[06](#case-06) · [07](#case-07) · [09](#case-09) · [28](#case-28) · [29](#case-29) · [47](#case-47) · [55](#case-55)
+
+### 7.6　Game theory and incentives · What does the selection rule reward? {#study-game}
+
+[PEG](https://papers.neurips.cc/paper_files/paper/2025/file/4b9eb7f2789a20be981f3fac91429b21-Paper-Conference.pdf) rewarded peer evaluation using information across questions. ARC-Challenge accuracy reached 87.01% with three judges and 81.97% with seven. Adding survival competition to a four-agent search debate in [The Hunger Game Debate](https://arxiv.org/html/2509.26126v1) reduced accuracy from 24% to 20%. The bidding protocol in [Agora](https://aclanthology.org/2026.findings-emnlp.1237.pdf) depended on confidence calibration. [Upstream Messages](https://arxiv.org/html/2609.36855v1) showed that upstream messages can override a correct judgment.
+
+**Proposed test.** Tie added review time to independently reproducible new findings. Seal initial judgments before sharing evidence. Measure additional detections, false alarms and final quality. Check whether teams can win more budget by splitting one minor defect into many tickets.
+
+Related cases　[05](#case-05) · [44](#case-44) · [45](#case-45) · [47](#case-47) · [50](#case-50) · [51](#case-51) · [53](#case-53)
+
+### 7.7　Control and operations research · When should the scheduler reduce parallel work? {#study-control}
+
+[WALL-E](https://papers.neurips.cc/paper_files/paper/2025/file/5e772a13ccba5255331240dcd99aa38b-Paper-Conference.pdf) updates rules from discrepancies between predicted and observed outcomes. [Kairos](https://arxiv.org/html/2508.06948v1) schedules by estimated remaining work. In [PASTE](https://arxiv.org/html/2603.18897v4), on eight cores serving 76 concurrent coding sessions, unbounded speculation increased task time by 8.0% versus no speculation. Load control reduced it by 14.5%. Both produced 512 hits but launched 1,736 and 1,008 attempts respectively.
+
+**Proposed test.** Limit speculative execution to authorized and isolated reads. Use foreground queue delay, cache hits and pending revocations to set concurrency. Track tail latency alongside the mean so that background work does not crowd out interactive requests.
+
+Related cases　[26](#case-26) · [28](#case-28) · [29](#case-29) · [30](#case-30) · [52](#case-52)
+
+### 7.8　Data engineering · What can a valid field still get wrong? {#study-alignment}
+
+[In-N-Out](https://arxiv.org/abs/2509.01560v3) uses parameter dependencies to find the API supplying a missing input. On AppWorld, final selection from the top five rose from 57.3% without a graph to 73.0% with a predicted graph and 82.8% with annotated edges. [HyperAgent](https://arxiv.org/abs/2608.02650v1) also plans around missing inputs. Tables 1 and 2 of v1 assign the same scores to different methods, so we use only the design hypothesis. [Verification-First Oversight](https://arxiv.org/abs/2611.28341v1) exposes a remaining problem. Every returned row may be correct even when a page is missing.
+
+**Proposed test.** Record producer, units, namespace, version and completeness conditions. Swap currency units, insert a duplicate name and truncate the last page. Grade API selection, argument semantics and outcome separately.
+
+Related cases　[21](#case-21) · [23](#case-23) · [24](#case-24) · [25](#case-25) · [26](#case-26) · [31](#case-31) · [32](#case-32) · [34](#case-34) · [43](#case-43) · [48](#case-48) · [53](#case-53)
+
+### 7.9　Real-time systems · What changes while the agent thinks? {#study-time}
+
+[Learning to Wait](https://arxiv.org/abs/2512.16262v1) made waiting a selectable action. Some models adapted to service times in a simulated cluster. Another repeatedly waited 60 seconds. Removing inference latency on the Time subset of [Gaia2](https://arxiv.org/abs/2602.11964v1) took GPT-5 high from 0.0% to 34.4%. [Realtime-Bench](https://arxiv.org/abs/2610.22155v5) contrasts wall time, a world paused during inference and a clock advanced by generated tokens.
+
+**Proposed test.** Store the task deadline, operation timeout, approval expiry and next wake-up separately. Use a monotonic clock for local intervals. Recompute remaining time after migration. If only the live clock fails, examine queueing and action timing first. Treat a timeout as an event. Cancel its timer on completion. If the timer fires anyway, discard stale events by operation ID and state version.
+
+Related cases　[10](#case-10) · [25](#case-25) · [28](#case-28) · [29](#case-29) · [30](#case-30) · [38](#case-38) · [40](#case-40)
+
+### 7.10　Distributed systems · Should parallel results merge as they arrive? {#study-concurrency}
+
+[Async-RBench](https://arxiv.org/abs/2610.32429v1) ran parallel workers across 200 tasks. All nine systems had lower point estimates with asynchronous than batched delivery, averaging 26.0% versus 29.7%. Separate runs also allowed worker outputs to vary. [Tracking State Footprints](https://arxiv.org/abs/2610.03140v1) proposes tracking the objects each worker reads and writes. [CoAgent](https://arxiv.org/abs/2606.15376v2) used multiversion reads and compensations to test consistency with a serial order on three workloads. Execution parallelism, delivery timing and write consistency are separate variables.
+
+**Proposed test.** Prepare narration and subtitles concurrently. Merge only when the script, time base and brief versions agree. Resume a former worker after a lease transfer and test whether the destination rejects its stale generation. Hold payloads fixed while varying concurrency, batching and commit checks independently.
+
+Related cases　[04](#case-04) · [26](#case-26) · [35](#case-35) · [36](#case-36) · [37](#case-37) · [40](#case-40) · [41](#case-41) · [42](#case-42) · [49](#case-49) · [58](#case-58)
+
+### 7.11　Reliability engineering · When is a second read insufficient? {#study-recovery}
+
+[LIMBO](https://arxiv.org/abs/2609.29095v1) separates write failures across 25,930 sandbox episodes. In affected episodes for six frontier models under the minimal E1 harness, lost acknowledgement with immediate read-back produced a 0.5% duplicate rate. In-flight requests and transport redelivery yielded 56% and 74% respectively. [Safe Continuation](https://arxiv.org/abs/2612.02524v1) pairs recovery mechanisms with faults. [State-Transfer Auditing](https://arxiv.org/abs/2611.23346v1) examines state transfers through summarization, memory and restoration.
+
+**Proposed test.** Order R7 may still commit after an empty read. Save the logical operation ID and reserve spending before dispatch. Require service-side deduplication or a conclusive terminal state before retrying. Keep unresolved writes pending and continue unrelated work.
+
+Related cases　[16](#case-16) · [19](#case-19) · [24](#case-24) · [34](#case-34) · [36](#case-36) · [39](#case-39) · [40](#case-40) · [42](#case-42) · [52](#case-52)
+
+### 7.12　Measurement and statistics · What do two agreeing judges establish? {#study-measurement}
+
+[Correlated Errors](https://arxiv.org/html/2506.07962v1) compared 71 HELM models. Conditional on both being wrong, pairs chose the same wrong option 60% of the time on average. This cannot estimate the probability of joint failure. In [Self-Preference Bias](https://arxiv.org/html/2604.06996v3), 97% overall item accuracy on LiveCodeBench concealed differential false acceptance. On Online-Mind2Web, [Agent Evaluation Reliability](https://arxiv.org/html/2610.00651v1) estimated ranking reliability at 0.974 for model–harness combinations and 0.148 for models across harnesses.
+
+**Proposed test.** Cross authors with judges on a fixed set of confirmed defects and clean controls. Seal the first decisions. Measure second-review recovery among first-review misses, new false alarms and cost. Vary the harness when ranking models.
+
+Related cases　[05](#case-05) · [20](#case-20) · [22](#case-22) · [23](#case-23) · [44](#case-44) · [45](#case-45) · [46](#case-46) · [47](#case-47) · [50](#case-50) · [51](#case-51) · [53](#case-53) · [56](#case-56) · [57](#case-57) · [60](#case-60)
+
+### 7.13　Software engineering · When should a repair become the default? {#study-engineering}
+
+[NanoHarness](https://arxiv.org/abs/2609.32459v1) reported gains from structured tools and specialized workers on ProgramBench. In four runs each on 15 Terminal-Bench 2.0 tasks with GPT-5.6 Sol at high reasoning effort, [HarnessTax](https://arxiv.org/abs/2612.05657v1) found that enabling subagents in Codex tripled cost without an observed increase in success. [AutoSaddler](https://arxiv.org/abs/2608.23041v1) turned failure traces into code patches and selected updates through validation. The first two settings differ in both tasks and baselines, illustrating why a local validation step matters.
+
+**Proposed test.** Version a proposed change and compare four arms. Keep the original setup, change the skill only, change the harness only, or change both. Freeze external acceptance tests. Report completion, false refusals, duplicate effects, latency and cost, with an explicit rollback owner.
+
+Related cases　[05](#case-05) · [14](#case-14) · [26](#case-26) · [27](#case-27) · [29](#case-29) · [31](#case-31) · [41](#case-41) · [43](#case-43) · [49](#case-49) · [53](#case-53) · [56](#case-56) · [57](#case-57) · [58](#case-58) · [59](#case-59) · [60](#case-60)
+
+### 7.14　From a research finding to a testable change {#study-design}
+
+**Make the proposed change falsifiable.** Consider adding a second reviewer. Fix the artifacts, versions and acceptance criteria. Assemble a reference list of confirmed defects and clean controls. Collect separate verdicts before discussion. Record the model family, tools, available evidence and cost for each reviewer. Change one of these factors at a time where possible.
+
+Suppose the first reviewer misses 20 of 100 known defects. The second catches six of those 20. Conditional recovery is 6/20, or 30%. If either reviewer can flag a defect for verification, 14/100 still go unreported. With no first-review misses, conditional recovery is undefined. Also measure false alarms on clean cases and verify actual repairs. These are illustrative counts. A pair of approval votes alone cannot provide these estimates.
+
+- **Skill hypothesis.** Both reviewers follow the author’s reasoning. Have them construct counterexamples before reading the rationale. If confirmed new findings do not increase, check actual delivery and use of the procedure.
+- **Harness hypothesis.** Reviewers receive the same obsolete build or see one another’s decisions. Pin the artifact version, isolate initial verdicts and preserve reproducible failed checks. Test a passing old version and a failing current one.
+- **Governance constraint.** The mandate determines who may accept residual risk and who may publish. A favorable verdict updates the quality record. Revocation must block release even after unanimous approval.
+
+**Experiment.** Use a paired four-arm design with the original configuration, a skill change, a harness change and both. Randomize run order within tasks. Hold the model, permissions and overall budget constant. Count every assigned task, including timeouts, refusals and incomplete runs. Cluster repeated trials by task when estimating intervals. Record delivery, adoption, verified completion, elapsed time and total cost. A positive interaction warrants checking whether isolation enabled independent review. Retain mandatory safeguards throughout. Inject destructive faults only in a sandbox.
+
+**Close the loop.** Check whether evidence arrived, whether it changed the choice, whether the effect took place and whether the check was independent. Promote a change only after it meets prespecified criteria on both fresh tasks and regressions.
+
+[Return to the framework](#loop) · [Case matrix](https://github.com/wizard1203/Agent-Repair-Skills/blob/main/docs/decision-loop.csv)
