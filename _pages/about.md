@@ -45,6 +45,7 @@ I'm open for academic collaborations. If you are interested, please feel free to
 
 See [all news](/news/) for more details.
 
+- **2026.12** I wrote about [how agents make and revise decisions](/blog/2026/agent-decision-loop/), with 60 examples of when to use a skill and when to change the harness. [中文](/blog/2026/agent-decision-loop/zh/)
 - **2026.12**: I released [Agent Repair Skills](https://github.com/wizard1203/Agent-Repair-Skills), a collection of 13 skills for diagnosing and fixing agent failures. [Blog post](/blog/2026/agent-repair-skills/) · [中文](/blog/2026/agent-repair-skills/zh/)
 - **2026.04**: We have one paper about injecting agentic memory into LLM model parameters, accepted on ICML 2026 workshop.
 - **2026.04**: We have two papers studying distributed training system efficiency and fault tolerance, accepted on MLsys 2026 and ICML 2026.
